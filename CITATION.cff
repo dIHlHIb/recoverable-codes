@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the paper and its accompanying verification programs."
+type: software
+title: "Exact capacity of recoverable codes at fixed excess length"
+authors:
+  - name: "dIHlHIb"
+version: "1.0.0"
+abstract: "A sharp eventual formula for interval recovery, a strict bound at the hybrid length, and explicit high-rate binary codes."
+license: MIT
+preferred-citation:
+  type: report
+  title: "Exact capacity of recoverable codes at fixed excess length"
+  authors:
+    - name: "dIHlHIb"
+  year: 2026
+  license: CC-BY-4.0

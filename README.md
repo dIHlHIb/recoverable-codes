@@ -1,0 +1,27 @@
+# Exact capacity of recoverable codes at fixed excess length
+
+[Bund, Lenzen and Medina](https://arxiv.org/pdf/2602.06467v1#page=14) discuss the gap between preservation and recovery. [Tseng, version 2, questions 1 and 2 on pages 3–4](https://doi.org/10.5281/zenodo.25174925) asks two questions. Question 1: is M(k+3,k) = 2k + O(1), and more generally M(k+r,k) = 2k + O_r(1) for fixed r? Question 2: “Is M(k + 3, k) = 2k + 18 for all k ≥ 7?” Here M(N,k) is the largest number of positions on N bits. Question 2 is posed as a question, supported there by lower bounds for 7 ≤ k ≤ 12. The one- and two-coordinate maxima are due to earlier work by Tseng.
+
+The [paper](paper.pdf) proves that for each fixed d ≥ 1, the greatest number of positions on k+d bits is **2k + binomial(2d,d)** once k ≥ max(1, binomial(2d,d)−1−2d). Every binary resolution of each interval of at most k steps must be decoded by one common decoder into that interval. So the answer to Question 1 is yes. The answer to Question 2 is no, because M(k+3,k) = 2k + 20 for k ≥ 13. For k=13 on 16 bits the optimum is 46, where 2k + 18 is 44. The condition on k is sufficient and is not claimed to be necessary. For three extra bits the cases 5 ≤ k ≤ 12 stay open here. Page 4 gives all 45 flips of the example.
+
+The paper also proves strictness of the original packing bound when k,d ≥ 2 and gives an explicit high-rate construction. The exact capacity theorem uses ordinary intervals. The cyclic construction on page 7 has separate hypotheses. The results do not establish physical circuit performance.
+
+## Reproduce
+
+Use Python 3.10 or later in this directory. All checks use integer arithmetic, need no third-party modules and run without network access.
+
+```sh
+python3 -B check.py
+```
+
+- [tree.py](tree.py) constructs actual words. [preorder.py](preorder.py) independently checks occurrence times. Each checks 2,348,650 endpoint pairs over 29 parameter choices. The driver additionally verifies the exact printed 46-word example using all the words in each window, then intersects the allowed decoder outputs of every reachable 16-bit word.
+- [packing.py](packing.py) searches short unrestricted lists and checks the signed sets. [identifications.py](identifications.py) tests the block argument. [skew.py](skew.py) checks the determinant identity and pool-size calculation.
+- [faces.py](faces.py) simulates Gray walks. [decoder.py](decoder.py) uses direct encoding formulas and intersects the allowed decoder outputs. The counts are 3,771 intervals, 18,646 reachable words across the cases and 17,476 no-overflow interval pairs.
+
+The final line is `PASS`. The [source](paper.tex) builds with pdfLaTeX and the AMS packages. Selecting d much larger than in the examples makes the exact tree grow rapidly.
+
+### Authorship and review
+
+GitHub user **dIHlHIb**. The proofs, programs and text were produced with heavy use of AI systems. Independent AI reviews re-derived the proofs. No human expert or journal has reviewed this work.
+
+The original text is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The code, tests and original machine-readable data are licensed under MIT. See [LICENSE](LICENSE) and [CITATION.cff](CITATION.cff).

@@ -1,0 +1,432 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amsmath,amssymb}
+\setlength{\textwidth}{436pt}
+\setlength{\oddsidemargin}{16pt}
+\setlength{\evensidemargin}{16pt}
+\setlength{\topmargin}{-27pt}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{17pt}
+\setlength{\textheight}{644pt}
+\setlength{\footskip}{28pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{22pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\linespread{1.15}
+\raggedbottom
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newcommand{\heading}[1]{\par\vspace{5pt}{\large\bfseries #1\par}\nopagebreak}
+\newcommand{\term}[1]{\textbf{#1.}\enspace}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\titleblock}[1]{{\LARGE\bfseries #1\par}\vspace{2pt}
+{\normalsize GitHub user dIHlHIb\hfill 24 December 2026\par}\vspace{2pt}\hrule\vspace{5pt}}
+\newcommand{\disclosure}{\par\vspace{5pt}\hrule\vspace{3pt}{\small
+The proofs, programs and text were produced with heavy use of AI systems.
+Independent AI reviews re-derived the proofs. No human expert or journal has
+reviewed this work. Text licensed
+under CC BY 4.0. Code licensed under MIT.\par}}
+\newcommand{\running}[1]{\pagestyle{myheadings}\markright{\small\textsf{#1}}}
+
+\pdfinfo{/Author (dIHlHIb) /Title (Exact capacity of recoverable codes at fixed excess length)}
+\begin{document}
+\running{Recoverable codes \quad / \quad Exact capacity}
+\titleblock{Exact capacity of recoverable codes\\at fixed excess length}
+\heading{1\quad Prior work and questions}
+Bund, Lenzen and Medina [1, Definitions 3.1--3.4] study numerical codes for
+metastability-containing arithmetic. A span of \(k\) steps comprises \(k+1\)
+consecutive values. Their hybrid code on \(m+k\) bits represents \(2^m(k+1)\)
+values, preserves spans through \(k\), and guarantees recovery through
+\(\lceil k/2\rceil\). Section 9, pp.~13--14, says \lq\lq This asymmetry
+between tolerated imprecision and guaranteed recoverability reflects an
+inherent gap that we leave as an interesting direction for future work.''
+We use the ordinary intervals of [1]. The earlier transducer formulation
+[2, Definition 4.1] uses cyclic intervals.
+
+Let \(M(N,k)\) denote the largest number of values realizable by a
+\(k\)-recoverable list of \(N\)-bit words. Tseng [3,4] gives the exact
+answers \(2k+2\) and \(2k+6\) at \(N=k+1,k+2\), respectively. For \(N=k+3\),
+Tseng proves the lower bound \(2k+13\) for \(k\ge5\) [6]. Table 1 of [5]
+lists the exact values 20, 22, 25 for \(k=2,3,4\) from [3] and, for
+\(k=5,\ldots,13\), lists of 28, 29, 32, 34, 36, 38, 40, 42 and 42 words
+found by a search restricted to single flips. These are lower bounds for
+the unrestricted maximum. In version 2 of [5], Section 4, pp.~3--4,
+Question 1 asks \lq\lq Is \(M(k+3,k)=2k+O(1)\)?'' and extends this to each fixed
+positive excess \(d=N-k\) as \(k\) tends to infinity. Question 2 asks
+\lq\lq Is \(M(k+3,k)=2k+18\) for all \(k\ge7\)?'' It is posed as a
+question, with the remark that the data give \(\ge\) for \(7\le k\le12\) only.
+
+\term{Theorem 1}
+For integers \(k,d\ge1\) put \(T=\binom{2d}{d}\). Then
+\[
+ \boxed{M(k+d,k)\le 2k+T,\qquad
+ M(k+d,k)=2k+T\quad\text{if }k\ge\max(1,T-1-2d).}
+\]
+The answer to Question 1 is yes and to Question 2 is no. In particular
+\(M(k+3,k)=2k+20\) for \(k\ge13\). The first example here, \(k=13\),
+fits 46 values in 16 bits, where \(2k+18=44\). For \(d=4\) the answer is \(2k+70\)
+for \(k\ge61\). The upper bound allows multiple changes per step.
+
+\term{Other regimes}
+Section 5 rules out full recovery at both the hybrid code's original
+length and its original number of values for \(m,k\ge2\). Section 6
+achieves full recovery by adding \(\lceil\log_2(k+1)\rceil-1\) bits.
+Here \(d\) measures length minus span. It differs from the number of bits
+beyond the binary information length.
+
+\newpage
+\heading{2\quad Resolution faces and a bound by signed sets}
+Number a list of \(M\) binary words by consecutive integers. For each
+nonempty integer interval \(I\), let \(F(I)\) be the set of binary words
+obtained by fixing each bit constant throughout \(I\) and allowing every
+other bit to vary independently. This is a face of the Boolean cube.
+Write \(\gamma(i)\) for word \(i\). Call \(I\) short if \(|I|-1\le k\).
+
+Preservation requires \(F(I)\cap\gamma([M])=\gamma(I)\) for every short
+interval, with \([M]\) the whole index set. Recovery requires one total
+function \(D\) on all \(N\)-bit words with \(D(F(I))\subseteq I\) for
+every short \(I\). Singletons force injectivity and inversion on the list.
+Thus equality holds in \(D(F(I))=I\), and recovery implies preservation.
+
+\term{Separation [3]}
+Recovery is equivalent to disjoint short intervals having disjoint faces.
+Necessity follows by decoding a shared word. Conversely, the short
+intervals whose faces contain any particular word intersect pairwise.
+They share their largest left endpoint. Decode to this endpoint, or to
+the first position if there is no such interval. Faces are disjoint
+exactly when a coordinate is fixed oppositely. For facing endpoints
+\(a<c\), it suffices to test the largest allowed interval ending at \(a\)
+and the largest starting at \(c\), clipped at the list boundaries.
+
+\term{Isolation [4]}
+A step at \(j\) goes from \(j-1\) to \(j\). Use \(a=j-1,c=j\). Some
+bit flips there and nowhere else within \(k\) steps on either side.
+In any window of span \(k\) the \(k\) steps have distinct such witnesses.
+At most \(d=N-k\) coordinates are fixed in this window.
+
+\term{Upper bound}
+Suppose \(M>2k\). For each of the \(M-2k\) interior positions \(i\)
+let \(A_i\) contain the pairs (coordinate, fixed value) of \([i-k,i]\),
+and \(B_i\) the pairs (coordinate, complement of fixed value) of
+\([i,i+k]\). Then
+\[
+ |A_i|,|B_i|\le d,\qquad A_i\cap B_i=\varnothing,\qquad
+ A_i\cap B_j\ne\varnothing\quad(i<j).
+\]
+Indeed the two windows at \(i\) share a word, and an earlier left window
+and a later right window are disjoint.
+
+Apply the skew set-pair inequality [7]. For completeness, pad each set to
+size \(d\) with private new symbols. Assign each symbol a distinct integer
+\(x\) and column \((1,x,\ldots,x^{2d-1})^\mathsf{T}\). Form the matrix
+whose \(i,j\) entry is the determinant of the concatenated \(A_i,B_j\)
+columns. It is triangular with nonzero diagonal by the Vandermonde
+formula. Expansion in the first \(d\) columns writes it as a sum of \(T\)
+outer products, one for each choice of rows. Its rank gives \(M-2k\le T\).
+For shorter lists the inequality is automatic.\done
+
+\newpage
+\heading{3\quad Turning the binomial partition into a walk}
+Take \(k\ge\max(1,T-1-2d)\). Place \(T\) central positions
+\(0,\ldots,T-1\) between two tails of \(k\) steps each, so positions
+run from \(-k\) to \(T-1+k\). Start with the all-zero word. A label on a
+step means to flip that one coordinate.
+
+\term{Ordered splits}
+Tseng [5] suggests a bounded rectangle cover. We use the recursive
+staircase partition of Dam\'asdi et al. [8], expressed as a tree. A node
+with parameters \((a,b)\) has \(\binom{a+b}{a}\) consecutive leaves.
+If either parameter is zero the node is a leaf. Otherwise the left and
+right children have parameters \((a-1,b)\) and \((a,b-1)\), respectively.
+Start at \((d,d)\) and label the leaves by the central positions in order.
+
+Each cut before \(j=1,\ldots,T-1\) occurs at exactly one internal node.
+Write \([L_j,R_j]\) for its leaf range. For \(0\le x<y<T\) the node
+where the paths to \(x,y\) first diverge satisfies
+\[
+ L_j\le x<j\le y\le R_j .
+\]
+At most \(d\) nodes satisfy \(L_j\le x<j\), since these are the left
+descents on the path to \(x\). Thus at most \(x+d\) cuts have \(L_j\le x\),
+counting also the at most \(x\) cuts at or before \(x\). By reflection at
+most \(T-1-y+d\) cuts have \(R_j\ge y\).
+
+\term{Physical coordinates}
+Set \(r=\max(0,T-1-d-k)\) and \(u=\max(0,k+d+1-T)\).
+By hypothesis \(r\le d\). Assign one coordinate per cut, except that
+\[
+ j\quad\text{and}\quad h=T-1-r+j\qquad(1\le j\le r)
+\]
+share a coordinate. For \(d=1\) we have \(r=0\). For \(d\ge2\),
+\(T\ge 2d+2\), so the two groups do not overlap. Add \(u\) filler
+coordinates. This uses \(T-1-r+u=k+d\) bits. On every central step
+into \(j\), flip that cut's coordinate.
+
+\term{Tails}
+List the first cut of each central coordinate in nondecreasing order of
+\(L_j\), breaking ties arbitrarily. Discard the first \(d\) entries. Flip
+the remaining coordinates in order, then all fillers in a fixed order.
+These are precisely the \(k\) steps into \(1-k,\ldots,0\). For the right
+tail list the last cuts in nonincreasing order of \(R_j\), discard the
+first \(d\), and place the remaining flips from the far right backwards.
+Fill the remaining right slots in the same forward filler order as on
+the left. Each list before discarding has length \(T-1-r\ge d\).
+
+\newpage
+\heading{4\quad Why every two disjoint windows separate}
+\term{Timing}
+For each central step \(j\), its coordinate has previous occurrence, if
+any, at or before \(L_j-k\), and next occurrence, if any, at or after
+\(R_j+k+1\).
+
+For a first cut with list rank \(d+s\), counting from one, we have
+\(d+s\le L_j+d\) by the path bound. Its left-tail occurrence at \(s-k\)
+is early enough, because \(s-k\le L_j-k\). For a last cut with reverse list rank \(d+s\) the
+reflected bound gives \(s\le T-1-R_j\), so its right-tail occurrence at
+\(T+k-s\ge R_j+k+1\) is late enough. A discarded label has no occurrence in that tail.
+
+When \(r>0\) we must also check the two central occurrences \(j,h\).
+The extreme left subtree with parameters \((1,d)\) covers \(0,\ldots,d\).
+The extreme right subtree with parameters \((d,1)\) covers
+\(T-1-d,\ldots,T-1\). Thus \(R_j\le d\) and \(L_h\ge T-1-d\).
+Since \(k=T-1-d-r\),
+\[
+ j\le r\le L_h-k,\qquad h\ge T-r\ge R_j+k+1.
+\]
+This proves the timing claim. Filler occurrences are \(T-1+u=k+d\)
+steps apart when fillers exist. Every repeated coordinate therefore
+has successive flips more than \(k\) steps apart.
+
+\term{Separation}
+Take facing endpoints \(a<c\). If \(c\le0\), step \(c\) is the first
+occurrence of its bit, with no repeat through \(c+k\), so it separates
+the windows. If \(a\ge T-1\), step \(a+1\) is the last occurrence of its
+bit and works symmetrically. Otherwise put
+\(x=\max(0,a)<y=\min(c,T-1)\).
+Use the split in Section 3 separating \(x,y\). By the timing claim its bit
+flips exactly once among steps \(x-k<\ell\le y+k\), at \(\ell=j\) with
+\(x<j\le y\). Hence it is fixed oppositely on the two windows.
+The original clipped windows are contained in these enlarged windows.
+The criterion of Section 2 proves Theorem 1.\done
+
+\term{An explicit example for Question 2}
+For \(k=13,d=3\) we have \(T=20,r=3,u=0\). Starting at zero, flip
+one of bits 1 through 16 at each step below. The three lines give the
+left tail, center and right tail in temporal order.
+\begin{verbatim}
+  2  3  5  7  6  8  9 11 13 16 12 14 15
+  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16  1  2  3
+  6  5  8  9  7  4 12 11 14 15 13  1  2
+\end{verbatim}
+These 45 flips give 46 words. Checking the \(\binom{46}{2}=1035\) facing
+pairs suffices. The program \texttt{check.py} does this and also
+intersects the allowed decoder outputs of every reachable word. The upper bound proves optimality even among lists with
+several simultaneous changes.
+
+\newpage
+\heading{5\quad Obstruction at the original length}
+The packing bound in [1, Theorem 4.2] is \(M\le(k+1)2^{N-k}\). We prove
+it is strict for \(k\ge2\) and \(N-k\ge2\). More precisely, for
+\(M=q(k+1)+v\), \(0\le v\le k\), \(k\ge2\), we have
+\[
+ 2^N\ge q\,2^k+2^{k-2}\lfloor q/3\rfloor+
+            \mathbf{1}_{v>0}\,2^{v-1}.
+\]
+Partition the list into blocks of \(k+1\) positions and a possible
+remainder. Faces of distinct blocks are disjoint. Isolation gives at
+least \(2^k\) words per full block and \(2^{v-1}\) for a nonempty
+remainder. In each disjoint triple of full blocks count also the union
+of faces of short intervals inside that triple. Such unions for different
+triples are disjoint and avoid all leftover block faces.
+
+If any full face in a triple has dimension greater than \(k\), it alone
+pays the extra charge. Otherwise the \(k\) isolated witnesses in each
+block exhaust its varying coordinates. Each internal step flips just
+its witness. No such coordinate can flip at a boundary of its block
+because the boundary is within \(k\) steps of every internal step.
+
+Call a neighboring pair saturated if every span-\(k\) face crossing
+their boundary lies in the union of the two full faces. A crossing face
+meets each full face in a nonempty proper subface, and these two subfaces
+are disjoint. If they fail to cover, together they occupy at most
+\(1/2+1/4\) of the crossing face, since the fractions are inverse powers
+of two. This gives \(2^{k-2}\) extra words, all outside the third face.
+
+For a saturated pair write \(a_1,\ldots,a_k\) and \(b_1,\ldots,b_k\) for
+the internal flip orders. Each boundary change is fixed oppositely on
+the two full faces. At least one bit changes. Two would allow a mixed
+choice outside both faces, so exactly one changes. On a crossing face
+choosing this bit forces membership in the corresponding full face.
+Every other free bit must be free in both blocks. The first and last
+crossing shifts therefore give
+\[
+ \{a_2,\ldots,a_k\}\subseteq\{b_1,\ldots,b_k\},\quad
+ \{b_1,\ldots,b_{k-1}\}\subseteq\{a_1,\ldots,a_k\}.
+\]
+For \(i<k\), \(b_i\) cannot equal \(a_j\) for \(j>i\), by distance at
+most \(k\). Induction gives \(b_i=a_i\) for \(i<k\), and the first
+inclusion forces \(b_k=a_k\) since \(k\ge2\).
+
+If both pairs were saturated, all three orders would coincide. Take
+span-\(k\) windows ending at the first position of the middle block
+and starting at its third. Only the first two internal bits change in
+the gap. The first changes again in the right window and the second
+already changed in the left. No bit separates them. This contradiction
+proves the triple charge and the claimed inequality.\done
+
+\newpage
+\heading{6\quad Full recovery with a small increase in length}
+Put \(b=\lceil\log_2(k+1)\rceil,\ B=2^b\). For every \(k,m\ge1\)
+we give a list of \(2^m B\) values on \(N=m+k+b-1\) bits with exactly
+\(p\) varying coordinates over any \(p\le k\) steps. Relative to the
+binary information length the excess is \(k-1\), within
+\(\log_2(k+1)-1\) bits of the packing lower bound.
+
+\term{Walk}
+Number positions from zero. Use the reflected Gray label of the block
+number \(u=\lfloor i/B\rfloor\) in the high \(m\) bits, namely \(u\)
+exclusive-or \(\lfloor u/2\rfloor\). At positive multiples of \(B\)
+only this label changes, in one bit. Low coordinates start at zero.
+At level \(j=0,\ldots,b-1\) write
+\[
+ s_j=2^{j+1},\qquad p_j=\left\lceil k/s_j+1/2\right\rceil .
+\]
+At times \(i\equiv s_j/2\bmod s_j\) flip the next bit of a dedicated
+pool of \(p_j\) bits in cyclic order. These levels partition all remaining
+steps. Repetitions are \(p_js_j\ge k+s_j/2>k\) steps apart. High steps
+are more than \(k\) apart, proving the varying-coordinate count.
+
+The pool sizes sum to \(k+b-1\). Indeed
+\(p_j=\lfloor k/s_j\rfloor+1+\mathbf{1}_{k\bmod s_j>s_j/2}\).
+Writing \(w\) for the number of one bits of \(k\), the floors sum to
+\(k-w\) by binary expansion. The indicators count all one bits except
+the least significant one, giving \(w-1\).
+
+\term{Separation}
+A short interval meets at most two adjacent blocks. Its possible high
+labels are exactly the labels met, since neighboring labels differ in
+one bit. If the block sets of two disjoint intervals are disjoint, so are
+their faces. Otherwise their facing endpoints \(a<c\) lie in one block.
+
+Among \(a+1,\ldots,c\), choose \(t\) divisible by the highest power of
+two, say \(2^j\). It is unique since between two odd multiples of \(2^j\)
+lies a multiple of \(2^{j+1}\). No step in the gap is a block boundary.
+Both \(t-s_j/2\) and \(t+s_j/2\) lie outside the gap. Thus from \(t\)
+to any step inside either interval or the gap the distance is at most
+\(k+s_j/2-1\). This flipped bit has no other occurrence there. It is
+fixed oppositely on the two intervals, proving recovery.\done
+
+\term{Original message count}
+Restrict to the first \(2^m(k+1)\) positions, at a cost of \(b-1\) extra
+bits over the hybrid length. If the length must remain \(m+k\), apply
+the construction with span \(h=k-b+1\) and high width
+\(m+b-\lceil\log_2(h+1)\rceil\). The same number of messages now has
+guaranteed recovery through \(h\). This last argument also reduces the
+preservation guarantee to \(h\).
+
+\newpage
+\heading{7\quad Decoding and the cyclic convention}
+\term{Computing the ordinary decoder}
+Invert the high Gray label by prefix exclusive-or. Every candidate
+interval for the received word must meet the resulting block \([L,R]\).
+Try starts from \(\max(0,L-k)\) through \(R\) and all valid spans up to
+\(k\). Test membership in each resulting face. Return the largest legal
+start or zero if there is no candidate. This is the decoder of Section 2
+with at most \((B+k)(k+1)\) candidates. For direct encoding write
+\(s=s_j,\ p=p_j,\ z=\lfloor(i+s/2)/s\rfloor\). Bit number \(a\), starting
+at zero in its pool, equals
+\[
+ \left(\lfloor z/p\rfloor+\mathbf{1}_{a<z\bmod p}\right)\bmod 2
+\]
+because there have been \(z\) flips in this pool. All work is polynomial in
+\(m+k\).
+
+\term{Closing the walk of Section 6}
+For cyclic intervals assume \(m\ge b+2\) and retain all \(M=2^mB\) positions.
+Reserve one more bit per pool, using at most \(m+k+2b-1\) bits. At each
+level there are \(H=M/(2s)\) occurrences in half the cycle. Since
+\(p\le B/s+1\) and \(2^{m-1}\ge2B\), \(H\ge p(p-1)\). Write \(H=qp+r\)
+with \(0\le r<p\), so \(q\ge r\). Use \(r\) rounds on labels \(0,\ldots,p\),
+then \(q-r\) rounds on \(0,\ldots,p-1\). Repeat this entire schedule once.
+Every coordinate flips an even number of times. Repetitions are separated
+by at least \(p\) level occurrences, including across the seams. At the wrap
+only the high Gray label changes, in one bit.
+
+The high-label test continues to apply to disjoint short arcs. If the arcs
+touch a common block, both fit within that block and its two neighbors.
+Cut outside these blocks. The facing endpoints in this order lie in the
+common block. The highest-power argument of Section 6 applies in lifted
+indices, since each level spacing divides \(M\) and the separation holds
+across seams. Finally, take any pairwise intersecting family of short arcs.
+Fix one member and enlarge it by \(k\) on each side. All members lie in this
+arc of span at most \(3k<M-1\). A cut outside gives ordinary intervals with
+a common point, as needed for decoding.
+
+\term{Addition without overflow}
+Decode two stable inputs, add and re-encode. On two extended inputs of
+total span at most \(k\), if no possible sum overflows, the possible decoded
+values fill both intervals exactly. All pairs occur because both inputs
+resolve independently and codewords invert. The sums fill the integer
+interval sum. Its encoded face is therefore exactly the superposition of
+the stable outputs, with as many varying bits as the total input span for
+the codes of Section 6. This is a statement about the required function,
+without a claim that a particular gate implementation realizes its closure.
+
+\newpage
+\heading{8\quad Verification and limits}
+Run \texttt{python3 -B check.py} with Python 3.10 or later. One program
+generates words from the ordered deadlines and checks separation for
+every pair of facing endpoints. A window of single flips whose endpoints
+have Hamming distance equal to its span has no repeated flip. Its endpoint
+exclusive-or therefore identifies precisely its free coordinates.
+
+A second program derives tail order by two preorder traversals and tests
+a specific separating bit at each pair by its occurrence times. Left-first
+preorder is nondecreasing in the left endpoint and right-first preorder
+is nonincreasing in the right endpoint. Ties may produce different codes.
+Each program checks 2,348,650 endpoint pairs over 29 choices of \(d,k\)
+through \(d=5\). Other tests check the packing argument, signed sets and
+determinant expansion in small cases. For Sections 6--7 two implementations
+compare face separation with explicit resolution enumeration, covering
+3,771 intervals and 17,476 no-overflow pairs of intervals. None of these
+tests replaces the proofs for unbounded parameters.
+
+\term{Limits}
+The exact result is for ordinary intervals and the stated range of \(k\).
+That range is sufficient, and we do not claim that it is necessary.
+In particular the general maximum at \(d=3,\ 5\le k\le12\) is left open
+here. We do not determine the minimum extra cost for every hybrid domain.
+The cyclic guarantee has its own parameters. We give no physical latency,
+circuit-size, failure-rate or straddling-overflow guarantee.
+
+\heading{References}
+{\small\raggedright
+[1] J.~Bund, C.~Lenzen and M.~Medina. \emph{Codes for Metastability-Containing
+Addition}. 2026. arXiv:2602.06467v1. DOI 10.1109/TC.2026.3661761.
+
+[2] The same authors. \emph{Small Hazard-free Transducers}.
+arXiv:1811.12369v1, 2018, p.~5.
+
+[3] I.-W.~Tseng. \emph{How Many Values Can a \(k\)-Recoverable Code Hold
+with Few Redundant Bits?} 2026. DOI 10.5281/zenodo.24887001.
+
+[4] I.-W.~Tseng. \emph{Two Redundant Bits Hold Exactly \(2k+6\) Values}.
+2026. DOI 10.5281/zenodo.24935027.
+
+[5] I.-W.~Tseng. \emph{Three Redundant Bits for Metastability-Recoverable
+Codes}. Version 2, 14 December 2026. DOI 10.5281/zenodo.25174925.
+
+[6] I.-W.~Tseng. \emph{The Two-Tag Johnson Walk Is \(k\)-Recoverable for
+Every \(k\ge5\)}. 2026. DOI 10.5281/zenodo.25086754.
+
+[7] P.~Frankl. \emph{An extremal problem for two families of sets}.
+European Journal of Combinatorics 3(2), 125--127, 1982. DOI 10.1016/S0195-6698(82)80025-5.
+
+[8] G.~Dam\'asdi et al. \emph{On Covering Numbers, Young Diagrams, and
+the Local Dimension of Posets}. SIAM Journal on Discrete Mathematics
+35(2), 915--927, 2021. DOI 10.1137/20M1313684. See also
+arXiv:2001.06367.\par}
+\disclosure
+\end{document}
