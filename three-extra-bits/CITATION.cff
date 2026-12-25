@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite this paper and its accompanying verification software."
+title: "Exact capacity of recoverable codes with three extra bits"
+type: software
+authors:
+  - name: "dIHlHIb"
+version: "1.0.0"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - recoverable codes
+  - metastability
+  - extremal combinatorics
+  - computer-assisted proof
+preferred-citation:
+  type: unpublished
+  title: "Exact capacity of recoverable codes with three extra bits"
+  authors:
+    - name: "dIHlHIb"
+  year: 2026

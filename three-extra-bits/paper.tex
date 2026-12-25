@@ -1,0 +1,423 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage[margin=0.96in,top=0.88in,bottom=0.94in,headheight=14pt,headsep=15pt]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{16344D}
+\definecolor{accent}{HTML}{006660}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,
+ pdftitle={Exact capacity of recoverable codes with three extra bits},
+ pdfauthor={dIHlHIb},pdfsubject={Extremal coding theory}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\linespread{1.075}\raggedbottom
+\makeatletter
+\def\ps@note{%
+ \def\@oddhead{\small\sffamily\color{ink}Recoverable codes\hfill
+  \color{accent}Extremal coding theory}%
+ \def\@oddfoot{\small\sffamily\color{ink}dIHlHIb\hfill\thepage}%
+ \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\newcommand{\heading}[2]{\par\noindent{\sffamily\bfseries\Large\color{ink}%
+  \textcolor{accent}{#1}\quad #2}\par\smallskip}
+\newcommand{\lead}[1]{\par\textbf{\color{ink}#1.}\enspace}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\bin}{\binom{2d}{d}}
+\newcommand{\off}{\Delta_d(k)}
+\begin{document}
+\thispagestyle{empty}
+{\sffamily\bfseries\fontsize{23}{26}\selectfont\color{ink}
+ Exact capacity of recoverable codes\\with three extra bits\par}
+\smallskip
+{\sffamily\color{accent}GitHub user dIHlHIb\hfill 25 December 2026}\par
+\vspace{5pt}{\color{accent}\hrule height 0.9pt}
+\medskip
+
+\lead{1\quad Problem and prior work}
+Bund, Lenzen and Medina [1] introduced recovery for arithmetic under
+uncertainty. An encoding lists $N$ distinct words of $\{0,1\}^n$ in order.
+The \emph{face} of an interval of entries fixes the coordinates on which
+they agree and leaves all others free. A single map from the entire cube
+to the indices must send each point of each face into its interval whenever
+the span (last index minus first) is at most $k$. Singletons force inversion.
+There is no wrap. Write $M(n,k)$ for the largest $N$. Consecutive words
+may differ in several coordinates.
+
+Tseng [2,3] gave the pairwise test below, studied isolated changes, and
+obtained $M(k+1,k)=2k+2$ and $M(k+2,k)=2k+6$. For three extra bits,
+[4, Table 1] gives the lower bounds below. The upper bound at $k=5$
+in [4, Theorem 1] assumes single-bit steps. The two-tag construction [5]
+gives $2k+13$ for $k\ge5$. Tseng [4, \S4] asks whether $M(k+d,k)=2k+O_d(1)$
+for each fixed $d$ and whether $M(k+3,k)=2k+18$ for all $k\ge7$.
+The earlier paper [8] answered yes and no, respectively, leaving $5\le k\le12$
+open for $d=3$.
+
+\lead{Theorem 1}
+The unrestricted maxima are as follows. Single-bit steps attain each one.
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{0.95\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+$k$ & 5&6&7&8&9&10&11&12\\
+\midrule
+Prior lower bound [4] &28&29&32&34&36&38&40&42\\
+\textbf{Exact $M(k+3,k)$} &\textbf{28}&\textbf{29}&\textbf{32}&\textbf{34}&\textbf{36}&\textbf{38}&\textbf{40}&\textbf{43}\\
+$M(k+3,k)-2k$ &18&17&18&18&18&18&18&19\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For $k=12$, start at zero and flip the coordinates in this hexadecimal
+string, one digit per step (numbering from zero).
+\begin{center}
+\texttt{1245679beacd0123456789abcde21046753a9cdb21}
+\end{center}
+In particular $M(15,12)=43>2\cdot12+18$. For $k\ge13$ the answer is $2k+20$ by
+Sections 5--6. At $k=1$ a reflected Gray listing uses all 16 words,
+since every edge face contains only its endpoints. At $k=2,3,4$
+the reported values $20,22,25$ rely on the computations in [2].
+
+\lead{Beyond the table}
+For positive $d,k$ put $\off=M(k+d,k)-2k$ and $T=\bin$.
+We give a finite rule for $\off$ with at most $T-1$ central steps,
+including long gaps. We also determine the first two losses below
+the eventual value $T$. We reprove the binomial bound and eventual construction [8]
+and an earlier short-gap simplification from this project. The new arguments use joint constraints on overlapping
+intervals, column profiles with parity, and the structure of nearly
+full trees.
+
+\lead{Proof strategy}
+The central part of a list has a length bound depending only on $d$.
+For an exact rule we keep the parity of every bit on that part.
+For the eight upper bounds it suffices to keep the shorter separation
+tests. These force rectangles whose overlap can be checked without
+enumerating the codewords themselves.
+
+\newpage
+\heading{2}{Separating windows and bounding the center}
+
+\lead{Pairwise criterion [2]}
+For a point of the cube, all intervals of span at most $k$ whose faces contain it
+must share an index. If they intersect pairwise, the largest left
+endpoint belongs to every one. With no constraints choose any index.
+Consequently recovery is equivalent to disjoint faces for every two
+disjoint short intervals. This also proves heredity under truncation.
+Faces are disjoint exactly when a bit is constant with opposite values
+on the two intervals. By enlarging intervals outwards it suffices to
+test, for every $x<y$, the facing windows
+\[
+                      [x-k,x]\qquad [y,y+k]
+\]
+clipped to the list. Call such a bit a witness. Step $h$ enters index
+$h$. The adjacent test $(h-1,h)$ forces a bit changing at $h$ and at
+no other step within distance $k$ [3]. Thus any $k$ consecutive steps
+change at least $k$ distinct bits.
+
+\lead{Cutoff}
+Consider $N=2k+m+1$ entries with $m\ge1$ and index them by
+$-k,\ldots,m+k$. The first and last $k$ steps are the two tails. The $m+1$ central indices $0,\ldots,m$
+have unclipped windows. Let $A_i$ contain the literals (bit, value)
+fixed on $[i-k,i]$, and $B_i$ the literals obtained by complementing
+the fixed values on $[i,i+k]$. Both sizes are at most $d$.
+Then $A_i\cap B_i=\emptyset$, whereas $A_i\cap B_j\ne\emptyset$
+for $i<j$. The skew set-pair bound [6] gives $m+1\le T$.
+
+Indeed, pad to size $d$ with private symbols and give each distinct
+symbol a distinct integer $z$ and column $(1,z,\ldots,z^{2d-1})^\top$.
+Fix an ordering within each set. The matrix of determinants of the
+concatenated columns for $A_i,B_j$ is lower triangular with nonzero
+diagonal by Vandermonde's formula. Expanding along the first $d$
+columns gives at most $T$ outer products over the rationals, one per
+row choice. Compare ranks.
+
+\lead{Spacing}
+In a bit, erase two successive changes $u<v$ with $v-u\le k$ by
+replacing positions $u,\ldots,v-1$ by the flanking value. A previously
+constant clipped facing window meeting this run would lie inside it.
+That is impossible since the run contains neither list end and has
+at most $k$ entries, while each window contains an end or has $k+1$
+entries. Every witness survives. Iteration terminates with same-bit
+changes at distance at least $k+1$. Several bits may still change together.
+
+\lead{Profiles}
+For $1\le m<T$, a profile $(S,L,R)$ consists of a nonempty set of
+central steps $S\subseteq[1,m]$ with that spacing and integers
+$0\le L<\min S\le\max S\le R\le m$. It covers $0\le x<y\le m$ if
+\[
+ L\le x,\quad y\le R,\quad
+ S\cap\big((x-k,x]\cup(y,y+k]\big)=\emptyset,\quad
+ \card{S\cap(x,y]}\ \text{is odd}.
+\]
+Here $L$ and $R$ describe the limits imposed by changes in the two tails.
+The test forbids changes in either window and asks for opposite values
+between the windows. The last condition allows three or more changes. For example, on
+three bits with $k=1$, successive XOR masks $4,1,2,1,4,1,2$ starting
+at zero list all eight words along edges. Only mask $1$ separates
+the first and last edges, and it occurs three times between them.
+
+\newpage
+\heading{3}{An exact finite rule for every extra length}
+
+For a family $P$ covering all central pairs write $q=|P|$. Count profiles
+with multiplicity if repeated. Write $D_k(m)=\min_P C(P)$, where
+\[
+ C(P)=\max\left\{q-k,\ \max_{0\le x\le m}
+   \big(\#\{L\le x\}-x\big),\
+ \max_{0\le y\le m}\big(\#\{R\ge y\}-(m-y)\big)\right\}.
+\]
+\lead{Theorem 2}
+For $k,d\ge1$,
+\[
+ \boxed{\displaystyle \off=1+\max\{1\le m<T:D_k(m)\le d\}.}
+\]
+In particular the maximum includes $m=1$ via $(\{1\},0,1)$. For any $m$, the
+profiles $(\{h\},0,m)$ for all cuts $h$ give a cover. Duplicates can
+be dropped. There are at most $(m+1)^2 2^m$ candidates, independent
+of $k$ for fixed $d$. One may branch on the profiles covering an
+uncovered pair and prune as soon as the cost exceeds $d$.
+
+\lead{Necessity}
+After enforcing spacing, take a profile for each coordinate with central
+changes $S$. A last left-tail change $t$ gives $L=t+k$, otherwise $L=0$.
+A first right-tail change $v$ gives $R=v-k-1$, otherwise $R=m$.
+Spacing gives the endpoint inequalities. The cover test states precisely
+that the windows are constant and opposite. A bit without central changes
+cannot witness a central pair. Thus $q\le k+d$ and we have a cover.
+For $x<k$ the last $k-x$ left steps use at least $k-x$ bits, all
+absent from the count $L\le x$. Hence that count is at most $d+x$,
+also true for $x\ge k$. Reflection handles $R$.
+
+\lead{Sufficiency}
+Let $c=C(P)$, so $1\le c\le q$ by coverage at $x=0$ and the formula.
+Use $k+c$ bits, one per profile and $u=k+c-q$ fillers. In the center
+make all prescribed changes. Every step is used by adjacency.
+
+Order the profiles by increasing $L$ and omit the first $c$ from the
+left tail. Rank $c+s$ has $s\le L$ by the count at $x=L$. Its step
+$s-k$ lies no later than $L-k$ and at least $k+1$ steps before its
+first central change. In decreasing $R$ order omit the first $c$ from
+the right tail. Rank $c+s$ now has $s\le m-R$, so its step
+$m+k+1-s$ lies at or after $R+k+1$. These choices keep all required
+central witnesses. Fill the remaining $u$ slots on each side with
+the fillers in the same chronological order. Each repeats after $m+u$
+steps, at least $k+1$ since $q\le m-1+c$ by the count at $m-1$.
+
+If $y\le0$, step $y$ is a first occurrence without a repeat through
+$y+k$, so witnesses the pair. If $x\ge m$, use the last occurrence at
+$x+1$. Otherwise the windows for $\max(0,x),\min(m,y)$ contain the
+clipped originals. This proves recovery on the whole list. Pad by
+constant bits if $c<d$. The cutoff completes the proof.
+
+\lead{Why keep the tails}
+The two counts control simultaneous demands for early or late changes.
+A constraint on $q$ alone would ignore whether these changes can be
+scheduled while preserving the required windows.
+
+\newpage
+\heading{4}{Short gaps and the finite proof of Theorem 1}
+
+\lead{One change per step for the short tests}
+For a central pair with $y-x\le2k+2$, a spaced witness changes exactly
+once in $(x,y]$. Three changes require at least $2k+3$ steps.
+Hence its change $h$ is unique in $(x-k,y+k]$.
+
+Write the change times in one list per bit. When two lists contain $h$,
+split them at $h$. Join the prefix with earlier last time to the suffix
+with later first time, retaining $h$ between them. Join the other two
+pieces omitting $h$. Missing neighbors count as $-\infty$ on the left
+and $+\infty$ on the right. The retained $h$ inherits both old exclusion
+intervals. At every other occurrence its predecessor can only move
+earlier and its successor later. Spacing and all unique-change witnesses
+survive simultaneously. The total number of changes drops and no step
+becomes empty. Iterate to one change per step. This is a necessary
+reduction for short tests only.
+
+\lead{Rectangles}
+Initially give each central cut $h$ the interval $[a_h,b_h]=[h-1,h]$.
+Assigning pair $(x,y)$ to $x<h\le y$ extends the interval by taking
+its hull with $[x,y]$. All assignments at $h$ together forbid another
+use of its bit anywhere in $(a_h-k,b_h+k]$, since the forbidden ranges
+overlap at $h$. Thus $h$ serves the entire rectangle
+$[a_h,h)\times[h,b_h]$ of pairs.
+
+At a row $x$ the distinct cuts $h$ with $a_h\le x<h$ avoid the $k$
+different bits on the steps into $x$. Their bits are distinct, since
+the later cut excludes the earlier one. Hence at most three rectangles
+use a row. Reflection gives the same bound at each column.
+Also, $i<j$ cannot share a bit if
+\[
+                 i>a_j-k\qquad\text{or}\qquad j\le b_i+k. \tag{1}
+\]
+A set of $k+4$ pairwise incompatible cuts excludes a branch.
+
+\lead{Exhaustion}
+For candidate maximum $B$ test $B+1$ entries, so $m=B-2k$.
+In decreasing gap order up to $2k+2$, breaking ties by increasing $x$,
+take the first uncovered pair and try every intervening cut.
+Reject first by the row and column bounds, then by a set from \texttt{upper.txt} checked
+against (1). Enlargements preserve earlier coverage. A realizable list
+would keep a branch to completion. None survives.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule
+$k$ & $m$ & Expanded & Budget rejects & Set rejects & Sets & Lower incidences\\
+\midrule
+5 &18&59\,814&281\,530&73\,213&526&1\,506\\
+6 &17&13\,564&60\,294&12\,407&276&3\,041\\
+7 &18&10\,021&46\,535&8\,698&264&6\,622\\
+8 &18&4\,861&16\,951&3\,357&161&13\,788\\
+9 &18&5\,958&20\,709&3\,301&103&28\,634\\
+10&18&7\,455&26\,157&3\,129&60&59\,352\\
+11&18&8\,999&31\,924&2\,821&33&122\,838\\
+12&19&11\,568&44\,498&3\,418&33&262\,099\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For the lower bounds, \texttt{verify.py} takes the walks in
+\texttt{walks.txt}, expands every face and intersects the allowed
+decoder outputs at each binary point. The last column counts
+interval--point incidences. Every intersection is nonempty.
+
+\newpage
+\heading{5}{Ordered trees and the first two losses}
+
+\lead{Tree criterion}
+Use an ordered full binary tree with leaves $0,\ldots,m$ and at most
+$d$ left and $d$ right edges per path. An internal node with leaf
+interval $[a_i,b_i]$ splits at cut $i$ between $i-1$ and $i$.
+In a bipartite graph with two copies of the cuts, allow a link
+\[
+                      i\to j\quad\Longleftrightarrow\quad
+             i+k\le a_j,\qquad b_i+k<j. \tag{2}
+\]
+If $m\le2k+2$, a code with $2k+m+1$ entries exists precisely when some such tree admits a
+matching of size at least $m-k-d$. Sufficiency holds for all $m$.
+
+Indeed, after the short reduction choose a witness for the extremes,
+split at its unique change, and recurse on each side. Each cut appears
+once. The row and column bounds of Section 4, with $d$ replacing three,
+bound the two path counts. Link consecutive central uses of each bit.
+They satisfy (2) and form a matching with at most $k+d$ chains.
+
+Conversely the matching makes disjoint increasing paths, including
+isolated cuts. For each path take a profile with $S$ its cuts, $L$ the
+first node's left end and $R$ the last node's right end. At the lowest
+common ancestor of $x<y$, the cut lies in $(x,y]$. By (2) its predecessor
+is at most $x-k$ and its successor exceeds $y+k$, whenever present.
+Hence the profile spans $x,y$ and witnesses the pair. There are at most
+$k+d$ paths. At most $x+d$ nodes have $a_i\le x$, since cuts $i>x$
+among them are left descents to $x$. Reflection bounds right endpoints.
+Thus the cost is at most $d$, and Theorem 2 applies.
+
+\lead{Example at $k=12$}
+A 44-entry list would have $m=19$. For $d=3$ the tree can have at
+most 20 leaves by the recursion below, so every node must expand
+until a budget runs out. Cuts $4,\ldots,19$ are pairwise incompatible.
+Indeed only distances over 12 need checking. Cut 4 has $b_4=9$,
+while $b_5=b_6=6$ excludes reuse through 18. The remaining possible
+reuse at 19 is excluded by $a_{19}=16$ in (1). This requires 16 bits
+on 15 coordinates.
+
+\lead{Theorem 3}
+Put $K=T-1-2d$. For every $d\ge1$, $\off=T$ for $k\ge K$.
+For $d\ge4$,
+\[
+ \off=\begin{cases}
+ T-1 & k=K-1,\\
+ T-2 & K-d\le k\le K-2.
+ \end{cases}
+ \qquad\text{Also}\quad \off\le T-2
+ \quad(T/2-2\le k\le K-2).
+\]
+\lead{Obstruction}
+A tree of remaining budgets $(a,b)$ has at most $\binom{a+b}{a}$
+leaves by Pascal's identity, splitting into $(a-1,b)$ and $(a,b-1)$
+until one budget vanishes. This is the staircase recursion of [7].
+Every such tree is a pruning of the fully expanded tree. Losing one leaf contracts just one
+sibling pair of leaves.
+
+Let $d\ge4$, $m=T-1$ or $T-2$, and $m\le2k+2$. Reflect if necessary
+so the right half is intact. Put $p=m-k$, $h=m+1-j$ and
+$B_h=m-a_{m+1-h}$. We show $p>2d$ is impossible. Reflection reverses links. By (2),
+\[
+                  b_i+h\le p,\qquad i+B_h\le p. \tag{3}
+\]
+Since $p\le\lfloor(m+2)/2\rfloor\le T/2$, every target
+$h\le p-1$ lies in the intact half. Reading from that end,
+$B_h=d$ for $1\le h\le d$ and $B_h\ge2d$ thereafter within the half.
+Indeed the extreme $(1,d)$ subtree ends at leaf $d$. Its parent
+$(2,d)$ splits at $d+1$ and ends at $\binom{d+2}{2}-1$.
+The next $(1,d-1)$ subtree spans leaves $d+1,\ldots,2d$.
+Later cuts already have index greater than $2d$.
+
+\newpage
+\heading{6}{Completing the boundary proof}
+
+We need $r=p-d$ links. Only $i\le r$ can be sources, so all must be
+used. The last $d$ of these require all $h\le d$ by (3). Thus
+$i\le p-2d$ requires $b_i<r$.
+
+On the left spine put $T_a=\binom{a+d}{a}$. For $2\le a\le d$ the node
+$(a,d)$ remains, with cut $c_a\le T_{a-1}$ and right end
+$z_a\ge T_a-2$. Choose the largest $a$ with $c_a\le r$, possible
+since $c_2\le d+1\le r$. The root cannot be matched as its end is $m$.
+Otherwise $z_a=c_{a+1}-1\ge r$. Matching $c_a$ forces
+$p\ge z_a+1\ge T_a-1$. But
+\[
+  T_a-T_{a-1}=\binom{a+d-1}{a}\ge d(d+1)/2\ge 2d+1,
+\]
+so $c_a\le p-2d$ and $z_a<r$, a contradiction.
+Use $m=T-1$ at $K-1$ and $m=T-2$ for $T/2-2\le k\le K-2$.
+Truncation excludes longer lists. This covers the stated range since
+$T/2\ge3d-1$ at $d=4$ and $T$ more than doubles with each increment.
+
+\lead{Constructions}
+For $k\ge K$ take the full tree. Now $p\le2d$.
+If $p>d$, match $i=h=1,\ldots,p-d$ in reflected notation, since
+both reaches are $d$ there. Otherwise no links are needed.
+At $K-1$ for $d\ge4$ contract the terminal pair at original cut $2d$
+in the next $(1,d-1)$ subtree. Both extremes are intact and $p=2d$.
+
+For $K-d\le k\le K-2$ contract the last sibling pair of the extreme
+$(1,d)$ subtree and its mirror. Then $m=T-3$ and $p=2d+e$ with
+$0\le e\le d-2$. From either end the reaches are $d-1$ on
+$1,\ldots,d-1$, and $2d-1$ on $d+1,\ldots,2d-1$ since the next
+subtree shifts by one. On both sides take
+\[
+                 \{1,\ldots,d-1\}\cup\{d+1,\ldots,d+e+1\}.
+\]
+Match in opposite orders. Each large index pairs with a small one
+at most $e+1$, so the two sums in (3) are bounded in some order by
+$(2d-1)+(e+1)$ and $(d+e+1)+(d-1)$. Small pairs also satisfy (3).
+These $d+e=p-d$ links complete the proof.
+
+\lead{Limits}
+Theorem 1 is computer-assisted. Run \texttt{python3 -B verify.py}.
+The profile search can be very expensive. We claim neither a general
+single-bit reduction for long gaps nor results on cyclic intervals,
+circuit complexity or hardware. The proofs, programs and text were
+produced with heavy use of AI systems. One independent AI review
+re-derived the proofs. No human expert or journal has reviewed them.
+
+\smallskip
+{\small\raggedright
+\textbf{\color{ink}References}\quad Linked titles and Zenodo records.\par
+[1] J. Bund, C. Lenzen and M. Medina.
+\href{https://arxiv.org/abs/2602.06467}{Codes for Metastability-Containing Addition} (2026), Def.~3.4.\\
+{}[2--5] I.-W. Tseng. Zenodo preprints (2026).
+[2] \doi{10.5281/zenodo.24887001}{Small maxima, 24887001}.
+[3] \doi{10.5281/zenodo.24935027}{Two extra bits, 24935027}.
+[4] \doi{10.5281/zenodo.25174925}{Three extra bits, 25174925}, version 2.
+[5] \doi{10.5281/zenodo.25086753}{Two-tag Johnson proof, 25086753}.\\
+{}[6] P. Frankl. \doi{10.1016/S0195-6698(82)80025-5}{An extremal problem for two families of sets} (1982).\\
+{}[7] G. Dam\'asdi, S. Felsner, A. Gir\~ao, B. Keszegh, D. Lewis, D. T. Nagy and T. Ueckerdt.
+\doi{10.1137/20M1313684}{On covering numbers, Young diagrams, and the local dimension of posets} (2021).\\
+{}[8] dIHlHIb. \href{https://github.com/dIHlHIb/recoverable-codes}{Exact capacity of recoverable codes at fixed excess length} (2026).\par}
+\end{document}
