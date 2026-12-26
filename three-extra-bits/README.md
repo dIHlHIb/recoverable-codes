@@ -100,6 +100,29 @@ To rebuild the PDF, run `pdflatex -no-shell-escape paper.tex` twice
 with Latin Modern, AMS math and symbols, booktabs, xcolor, geometry
 and hyperref installed.
 
+## Lean proofs
+
+[Three.maxima](lean/Maxima.lean) proves all eight exact maxima in Theorem 1.
+For each $k$ it gives a recoverable list and bounds the length of **every**
+recoverable list, including lists with simultaneous changes. Lean checks
+the lower walks and replays eight [upper certificates](certificates/)
+by named native evaluations. The checker soundness proof applies to
+arbitrary certificate data.
+
+Lean also proves the pairwise criterion, the general binomial cutoff,
+the upper direction of Theorem 2 including long gaps, and all upper
+inequalities in Theorem 3. These general proofs use no native evaluation.
+The converse construction in Theorem 2, the tree and matching equivalence,
+and the general lower constructions in Theorem 3 remain outside the
+formalization.
+
+Run `sh check.sh` with Python 3.10+, `cc` and Lean 4.19.0 on PATH,
+or set `LEAN` to the Lean executable. The serial offline check regenerates
+the certificates, builds with the Lean standard library, compares the
+axiom reports and requires three deliberate errors to be rejected.
+See [STATUS.md](STATUS.md) for statements and trust assumptions and
+[PROOF.md](PROOF.md) for the certificate format and mathematical arguments.
+
 ## Limits
 
 The eight results combine hand arguments with exhaustive finite checks.

@@ -32,6 +32,6 @@ The original text is licensed under [CC BY 4.0](https://creativecommons.org/lice
 
 ## Partial Lean proof
 
-Lean proves **both clauses of Theorem 1** for all positive k and d, with arbitrary changes between successive words. The upper bound holds even below the construction threshold. Lean also verifies the 46-word example and the answers to both questions. The stricter packing estimate, high-rate and cyclic codes, efficient algorithms and addition result in §§5–7 remain paper proofs.
+Lean proves **both clauses of Theorem 1** for all positive k and d, with arbitrary changes between successive words. The upper bound holds even below the construction threshold. Lean also verifies the 46-word example and the answers to both questions. The stricter packing estimate, high-rate and cyclic codes, efficient algorithms and addition result in §§5–7 remain paper proofs. A separate Lean development in [three-extra-bits](three-extra-bits/STATUS.md) proves all eight maxima of the second paper, using native evaluation for the finite checks.
 
 Run `sh check.sh` here with Python 3 and Lean 4.19.0. Set `LEAN` if the executable is outside PATH. See [STATUS.md](STATUS.md) for the statement comparison, limits and [axiom reports](lean/AXIOMS.txt). Some proofs rely on native evaluation. The guide names every affected theorem.
